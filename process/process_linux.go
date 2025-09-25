@@ -1083,6 +1083,12 @@ func (p *Process) fillFromTIDStatWithContext(ctx context.Context, tid int32) (ui
 		Iowait: iotime / float64(clockTicks),
 	}
 
+	if len(fields) > 43 {
+		if guestTicks, err := strconv.ParseFloat(fields[43], 64); err == nil {
+			cpuTimes.Guest = guestTicks / float64(clockTicks)
+		}
+	}
+
 	bootTime, _ := common.BootTimeWithContext(ctx, enableBootTimeCache)
 	t, err := strconv.ParseUint(fields[22], 10, 64)
 	if err != nil {
